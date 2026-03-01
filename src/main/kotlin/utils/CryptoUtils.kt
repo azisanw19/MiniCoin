@@ -1,9 +1,7 @@
 package id.canwar.minicoin.utils
 
-import java.security.MessageDigest
-import java.security.PrivateKey
-import java.security.PublicKey
-import java.security.Signature
+import java.security.*
+import java.security.spec.X509EncodedKeySpec
 import java.util.*
 
 object CryptoUtils {
@@ -35,6 +33,12 @@ object CryptoUtils {
         sig.initVerify(publicKey)
         sig.update(message.toByteArray())
         return sig.verify(b64ToBytes(signatureB64))
+    }
+
+    fun decodePublicKey(publicKeyB64: String): PublicKey {
+        val bytes = b64ToBytes(publicKeyB64)
+        val kf = KeyFactory.getInstance("EC")
+        return kf.generatePublic(X509EncodedKeySpec(bytes))
     }
 
 }
