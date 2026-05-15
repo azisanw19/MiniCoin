@@ -6,6 +6,8 @@ import id.canwar.minicoin.wallet.Wallet
 import java.time.Instant
 
 fun main() {
+
+    // N8n Automation code review
     val chain = MiniCoin(difficulty = 4, miningReward = 50_0000_0000L)
 
     val alice = Wallet.create()
